@@ -1,0 +1,42 @@
+# Secrets / local state
+.env
+config/secrets/bastion_id_rsa
+config/secrets/*.pem
+.env.local
+config/users/users.local.yaml
+config/nginx/htpasswd
+config/nginx/certs/
+state/users/.salt
+
+# Generated artefacts
+docker-compose.override.yml
+config/squid/active.conf
+
+# Per-user runtime
+state/
+workspace/
+workspace/users/
+workspace/shared/index.db
+workspace/shared/index.db-*
+config/openclaw/identity/
+config/openclaw/devices/paired.json
+config/openclaw/plugin-skills/
+
+# Skills awaiting promotion
+skills/custom/*/_pending/
+
+# Logs
+logs/
+config/openclaw/logs/
+config/openclaw/agents/*/sessions/*.jsonl
+config/openclaw/agents/*/sessions/*.trajectory*.jsonl
+
+# Caches
+__pycache__/
+*.pyc
+.cache/
+tmp/
+
+# IDE
+.vscode/
+.idea/

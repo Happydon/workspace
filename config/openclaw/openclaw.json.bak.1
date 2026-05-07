@@ -1,0 +1,49 @@
+{
+  "gateway": {
+    "bind": "auto",
+    "trustedProxies": [
+      "172.19.0.0/16",
+      "172.20.0.0/16"
+    ],
+    "controlUi": {
+      "allowedOrigins": [
+        "https://localhost",
+        "https://127.0.0.1",
+        "http://localhost",
+        "http://127.0.0.1"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "trusted-proxy",
+      "trustedProxy": {
+        "userHeader": "x-forwarded-user",
+        "requiredHeaders": [
+          "x-forwarded-host",
+          "x-forwarded-proto"
+        ],
+        "allowUsers": [
+          "analyst"
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.5.4",
+    "lastTouchedAt": "2026-05-05T13:21:33.629Z"
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": true
+      }
+    }
+  }
+}

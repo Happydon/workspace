@@ -1,0 +1,15 @@
+# Copy to users.local.yaml (gitignored) and fill secrets here.
+# Entries here are merged on top of users.yaml by id.
+version: 1
+users:
+  - id: analyst
+    password_source: test          # one of: env:VAR | file:/path/to/bcrypt | test
+  - id: programmer
+    password_source: test
+  # Тестовые: при password_source: test поле test_password задаёт явный пароль (иначе — HMAC от state/users/.salt).
+  # - id: user1
+  #   password_source: test
+  #   test_password: user1-2026
+  # - id: user2
+  #   password_source: test
+  #   test_password: user2-2026

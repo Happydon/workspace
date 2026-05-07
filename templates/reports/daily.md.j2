@@ -1,0 +1,31 @@
+# {{ title or "Дневной отчёт" }}
+
+_Пользователь: {{ user }}_
+_Сгенерирован: {{ generated_at }}_
+{% if window_from and window_to %}
+_Период: {{ window_from }} — {{ window_to }}_
+{% endif %}
+
+## Сводка
+
+{{ summary or "_Нет сводки._" }}
+
+## Ключевые наблюдения
+
+{% for item in items %}
+### {{ loop.index }}. {{ item.title }}
+
+{{ item.summary }}
+
+{% if item.source %}_Источник:_ [{{ item.source }}]({{ item.source }}){% endif %}
+{% else %}
+_За период не зафиксировано наблюдений._
+{% endfor %}
+
+## Использованные источники
+
+{% for src in sources or [] %}
+- {{ src }}
+{% else %}
+_Нет._
+{% endfor %}

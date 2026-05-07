@@ -1,0 +1,45 @@
+gateway:
+  bind: loopback
+  port: 18789
+
+models:
+  default:
+    type: openai-compatible
+    base_url: ${LLM_BASE_URL}
+    api_key: ${LLM_API_KEY}
+    model: ${LLM_MODEL}
+
+memory:
+  enabled: true
+  provider: sqlite
+  path: /home/node/.openclaw/workspace/memory.db
+  shared_index_path: /home/node/.openclaw/workspace/shared/index.db
+
+embeddings:
+  provider: local
+
+sandbox:
+  mode: non-main
+
+security:
+  dm_pairing: whitelist
+  audit_log: true
+  per_user_isolation: true
+
+proactive:
+  enabled: true
+  dreaming: true
+
+skills:
+  source: local
+  paths:
+    - /home/node/.openclaw/skills/vetted
+    - /home/node/.openclaw/skills/custom
+  policy: /home/node/.openclaw/skills/vetted/POLICY.md
+
+browser:
+  # Keep real browser mode (non-headless) under Xvfb in container.
+  headless: false
+  executablePath: /usr/bin/chromium
+  # Required when container has no-new-privileges security_opt.
+  noSandbox: true

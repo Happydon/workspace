@@ -1,0 +1,14 @@
+# Generated from Источники.xlsx
+# Update: python scripts/generate-whitelist.py
+# Apply: docker compose restart squid
+
+.metalinfo.ru
+.metaltorg.ru
+.rusmet.ru
+.kommersant.ru
+.rbc.ru
+.vedomosti.ru
+.forbes.ru
+.lenta.ru
+.ria.ru
+.googleapis.com

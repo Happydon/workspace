@@ -1,0 +1,38 @@
+# =============================================================================
+# OpenClaw users registry (public template)
+# -----------------------------------------------------------------------------
+# Real passwords / secrets MUST live in `users.local.yaml` (gitignored) or in
+# environment variables referenced via `password_source: env:VAR_NAME`.
+#
+# This file is committed and serves as the schema + default test layout.
+#
+# For `password_source: test`, optional `test_password` in users.local.yaml sets a
+# fixed plaintext (otherwise a deterministic password from state/users/.salt).
+# Manage via `python scripts/users.py {list|sync|seed-test|import|rotate}`.
+# =============================================================================
+version: 1
+
+defaults:
+  role: analyst
+  allow_skills_create: true
+  scopes:
+    - operator.read
+    - operator.write
+    - operator.approvals
+    - operator.pairing
+
+users:
+  - id: analyst
+    display_name: "Аналитик"
+    role: analyst
+    password_source: env:USER_ANALYST_PASSWORD
+    test_password: null
+
+  - id: programmer
+    display_name: "Программист"
+    role: programmer
+    scopes_extra:
+      - operator.admin
+      - operator.talk.secrets
+    password_source: env:USER_PROGRAMMER_PASSWORD
+    test_password: null

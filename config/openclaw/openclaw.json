@@ -1,0 +1,245 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "auto",
+    "trustedProxies": [
+      "172.18.0.0/16",
+      "172.19.0.0/16",
+      "172.20.0.0/16",
+      "172.21.0.0/16"
+    ],
+    "controlUi": {
+      "allowedOrigins": [
+        "https://localhost",
+        "https://127.0.0.1",
+        "http://localhost",
+        "http://127.0.0.1",
+        "*"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "trusted-proxy",
+      "trustedProxy": {
+        "userHeader": "x-forwarded-user",
+        "requiredHeaders": [
+          "x-forwarded-host",
+          "x-forwarded-proto"
+        ],
+        "allowUsers": [
+          "analyst",
+          "programmer",
+          "user1",
+          "user2"
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "thinkingDefault": "off",
+      "reasoningDefault": "off",
+      "verboseDefault": "off",
+      "toolProgressDetail": "explain",
+      "model": {
+        "primary": "google/gemini-2.5-flash",
+        "timeoutMs": 300000
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "systemPromptOverride": "Вы — деловой AI-помощник аналитика. Отвечайте по-русски, кратко и по делу. Не задавайте лишних уточняющих вопросов, если запрос понятен. Для новостных дайджестов и извлечения текстовых материалов сначала используйте `web_fetch`; к `browse` (реальный браузер) переходите только если `web_fetch` не дал содержимого. Для запросов по `ria.ru` используйте источник `https://ria.ru/export/rss2/index.xml` (RSS) как приоритетный. Для генерации кода вызывайте `code` (через OpenCode), результат сохраняйте в `workspace/scripts/` и регистрируйте в `registry.json`. Долгосрочные факты сохраняйте в память через скилл `recall --add`; разовые трансформации делайте сгенерированными скриптами (см. `memory-vs-script`). Перед публикацией нового скилла кладите его в `skills/custom/_pending/` — он будет проверен skill-gate. Для отчётов вызывайте `report`, для экспорта — `export`, для графиков — `plot`. Если данных недостаточно, прямо скажите об этом — не выдумывайте.",
+        "thinkingDefault": "off",
+        "reasoningDefault": "off",
+        "verboseDefault": "off",
+        "toolProgressDetail": "explain"
+      }
+    ]
+  },
+  "tools": {
+    "deny": [],
+    "web": {
+      "search": {
+        "enabled": false
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  },
+  "browser": {
+    "headless": false,
+    "noSandbox": true,
+    "executablePath": "/usr/bin/chromium"
+  },
+  "session": {
+    "scope": "per-sender",
+    "dmScope": "per-account-channel-peer"
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": false
+      },
+      "openai": {
+        "enabled": true
+      },
+      "google": {
+        "enabled": true
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.5.4",
+    "lastTouchedAt": "2026-05-06T15:09:35.496Z"
+  },
+  "skills": {
+    "entries": {
+      "1password": {
+        "enabled": false
+      },
+      "apple-notes": {
+        "enabled": false
+      },
+      "apple-reminders": {
+        "enabled": false
+      },
+      "bear-notes": {
+        "enabled": false
+      },
+      "blogwatcher": {
+        "enabled": false
+      },
+      "blucli": {
+        "enabled": false
+      },
+      "bluebubbles": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "clawhub": {
+        "enabled": false
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "discord": {
+        "enabled": false
+      },
+      "eightctl": {
+        "enabled": false
+      },
+      "gemini": {
+        "enabled": false
+      },
+      "gh-issues": {
+        "enabled": false
+      },
+      "gifgrep": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": false
+      },
+      "gog": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "himalaya": {
+        "enabled": false
+      },
+      "imsg": {
+        "enabled": false
+      },
+      "mcporter": {
+        "enabled": false
+      },
+      "model-usage": {
+        "enabled": false
+      },
+      "nano-pdf": {
+        "enabled": false
+      },
+      "notion": {
+        "enabled": false
+      },
+      "obsidian": {
+        "enabled": false
+      },
+      "openai-whisper": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "oracle": {
+        "enabled": false
+      },
+      "ordercli": {
+        "enabled": false
+      },
+      "peekaboo": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "session-logs": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "slack": {
+        "enabled": false
+      },
+      "songsee": {
+        "enabled": false
+      },
+      "sonoscli": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": false
+      },
+      "things-mac": {
+        "enabled": false
+      },
+      "tmux": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      },
+      "video-frames": {
+        "enabled": false
+      },
+      "voice-call": {
+        "enabled": false
+      },
+      "wacli": {
+        "enabled": false
+      },
+      "xurl": {
+        "enabled": false
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-05-06T15:09:35.444Z",
+    "lastRunVersion": "2026.5.4",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  }
+}

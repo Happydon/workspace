@@ -1,0 +1,55 @@
+{
+  "gateway": {
+    "bind": "auto",
+    "trustedProxies": [
+      "172.19.0.0/16",
+      "172.20.0.0/16"
+    ],
+    "controlUi": {
+      "allowedOrigins": [
+        "https://localhost",
+        "https://127.0.0.1",
+        "http://localhost",
+        "http://127.0.0.1"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "trusted-proxy",
+      "trustedProxy": {
+        "userHeader": "x-forwarded-user",
+        "requiredHeaders": [
+          "x-forwarded-host",
+          "x-forwarded-proto"
+        ],
+        "allowUsers": [
+          "analyst"
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google/gemini-2.5-flash-lite"
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.5.4",
+    "lastTouchedAt": "2026-05-05T13:53:15.828Z"
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": false
+      },
+      "openai": {
+        "enabled": true
+      },
+      "google": {
+        "enabled": true
+      }
+    }
+  }
+}
